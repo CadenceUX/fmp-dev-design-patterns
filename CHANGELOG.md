@@ -2,6 +2,28 @@
 
 (Named `fmp-dev-gate` through v1.2 — renamed at v1.3.)
 
+## [3.0.3] — 2026-12-04
+
+Claris ADK 0.18.0 and FileMaker 26.1.1.
+
+### Added
+
+- `references/scripting-patterns.md`: **Custom functions as AI tools**, for `GetToolDefinitions`
+  (the released name; early 26.1 material said `CreateToolDefinitions`): descriptions as the
+  prompt, names limited to letters, digits, `_` and `-`, parameters that arrive as required
+  strings and are checked by the function, narrow read-only tools, and one place that builds the
+  tool list and checks it isn't `?`.
+
+### Changed
+
+- The AI integration example reads the model name into `$model` instead of hard-coding
+  `gpt-4o`: model names date faster than scripts.
+- Custom function editing names the privilege by its 26.1 name, "Manage database as a
+  developer", and says what else it now opens (the Data Viewer, and signing in to the Script
+  Debugger and Data Viewer).
+- `references/baseline-summary.md` checked against ADK 0.18.0: ADK's built-in Baseline is
+  unchanged from 0.16.0.
+
 ## [3.0.2] — 2026-11-24
 
 Claris's FileMaker Agentic Development Kit (ADK) 0.17.0. No change to what the skill does.

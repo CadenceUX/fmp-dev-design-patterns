@@ -150,7 +150,7 @@ Set Error Capture [ On ]
 Configure AI Account [ Account Name: "myOpenAI" ; Model Provider: OpenAI ; API key: $apiKey ]
 Generate Response from Model [
     Account Name: "myOpenAI" ;
-    Model: "gpt-4o" ;
+    Model: $model ;
     User Prompt: "Summarise the following: " & Table::TextField ;
     Agentic mode: Off ;
     Response: Table::SummaryField
@@ -159,6 +159,8 @@ Generate Response from Model [
 Exit Script [ Text Result: "" ]
 ```
 
+- Keep the model name out of script text: read it into `$model` from one place (a settings
+  record or the project's config), since provider model names change faster than scripts do.
 - `Configure AI Account` has **no Model parameter** — it takes Account Name, Model Provider,
   API key, and (for custom providers) Endpoint. The model is chosen on
   `Generate Response from Model` itself.
@@ -170,6 +172,37 @@ Exit Script [ Text Result: "" ]
 
 For step-specific syntax (Configure AI Account options, model names, parameter fields) —
 hand off to **`claris-filemaker-pro`**.
+
+### Custom functions as AI tools (FileMaker 26.1+)
+
+`GetToolDefinitions ( provider ; functionName {; functionName } )` turns custom functions into
+tool definitions for a model (OpenAI, Anthropic, Cohere or Google). Early 26.1 material called
+it `CreateToolDefinitions`; write the released name. Pass the result to
+`Generate Response from Model`'s Tool Definitions option, with Agentic mode on, so the model can
+call the functions.
+
+- **The descriptions are the prompt.** The tool description is the function's description in
+  Edit Custom Function, and each parameter's description is its Parameter description. A
+  function with no descriptions gives the model a bare name: write both, saying what the
+  function returns and what each parameter expects, with units and formats.
+- **Names:** keep tool functions to letters, digits, `_` and `-`; some providers reject other
+  characters, so no spaces or dots.
+- **Parameters arrive as required strings.** Every parameter is typed string and required, so
+  the function converts and checks its own input (`GetAsNumber`, `GetAsDate`, an empty check)
+  and returns a clear message, not `?`, when the input is wrong.
+- **Read-only and narrow.** A custom function can't change data, which suits tools. Give the
+  model a few specific functions rather than one that evaluates whatever it's sent; never wrap
+  `Evaluate` or `ExecuteSQL` on model-supplied text.
+- **One list, one place.** Build the tool list in one script or custom function so every call
+  offers the same tools, and check it returns JSON, not `?`, before the call: `?` means a
+  provider it doesn't accept or a name that isn't a custom function in this file.
+
+```
+Set Variable [ $tools ; Value: GetToolDefinitions ( "Anthropic" ; "OrderTotal" ; "CustomerStatus" ) ]
+If [ Left ( $tools ; 1 ) ≠ "[" ]
+    Exit Script [ Text Result: JSONSetElement ( "{}" ; "error" ; "Tool definitions failed" ; JSONString ) ]
+End If
+```
 
 ## Custom Functions
 
@@ -183,8 +216,11 @@ data, navigate, or run multi-step logic.
   an existing custom function, behaviour in that file is not reliably documented — avoid names
   that could plausibly collide with future built-ins (the community `_cf` suffix convention
   below sidesteps this entirely).
-- Editing requires Full Access or the "Manage database, data sources, containers, and custom
-  functions" privilege. A function can be marked private so non-Full-Access users see
+- Editing requires Full Access or the privilege FileMaker 26.1 renames "Manage database as a
+  developer" (before 26.1: "Manage database, data sources, containers, and custom functions").
+  From 26.1 that privilege also opens the Data Viewer when no script is running, and lets the
+  account authenticate in the Script Debugger and Data Viewer, which used to need Full Access:
+  decide who gets it with that in mind. A function can be marked private so non-Full-Access users see
   `<Private Function>` instead of the formula.
 - Recursive custom functions and `While()` share a default 50,000-iteration limit (FileMaker 18+).
   Use `SetRecursion ( expression ; maxIterations )` to raise or lower it. Tail recursion (result
