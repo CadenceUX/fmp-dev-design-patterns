@@ -15,7 +15,7 @@ back to confirm. No clipboard XML.
 
 Built and maintained by [Darrin Southern](https://www.linkedin.com/in/darrin-southern/) from [CadenceUX](https://cadenceux.com.au).
 
-**Learn more:** [Lesson 02: FileMaker Reference Skills and Workflow Skills](https://www.cadenceux.com.au/academy/filemaker-reference-workflow-skills) and [Lesson 05: Claris ADK and Your FileMaker Skills](https://www.cadenceux.com.au/academy/claris-adk-filemaker-skills), in the free Train Your FileMaker AI Agent class.
+**Learn more:** the posts [FileMaker Developer Skill Collection](https://www.cadenceux.com.au/post/filemaker-developer-skill-collection) and [FileMaker Skills Orchestrator](https://www.cadenceux.com.au/post/filemaker-skills-orchestrator).
 
 ## What it covers
 
