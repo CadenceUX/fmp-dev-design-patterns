@@ -2,6 +2,18 @@
 
 (Named `fmp-dev-gate` through v1.2 — renamed at v1.3.)
 
+## [3.0.4] — 2026-12-22
+
+`beezwax-bbox-plugin` is retired.
+
+### Changed
+
+- Plug-in functions come from `goya-be-plugin` and `monkeybread-mbs-plugin` only.
+
+### Verified
+
+- `validate_skill.py` clean. Evals not re-run: only a skill name was removed.
+
 ## [3.0.3] — 2026-12-04
 
 Claris ADK 0.18.0 and FileMaker 26.1.1.
